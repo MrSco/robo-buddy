@@ -63,8 +63,8 @@ $si.lpDesktop = "WinSta0\Default"
 
 $pi = New-Object ProcessLauncher+PROCESS_INFORMATION
 
-$exePath = "C:\Users\Occor\AppData\Local\Robo Buddy\robo-buddy.exe"
-$workDir = "C:\Users\Occor\AppData\Local\Robo Buddy"
+$workDir = Join-Path $env:LOCALAPPDATA "Robo Buddy"
+$exePath = Join-Path $workDir "robo-buddy.exe"
 
 $res = [ProcessLauncher]::CreateProcessW(
     $exePath,

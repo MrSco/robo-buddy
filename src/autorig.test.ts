@@ -604,10 +604,15 @@ describe("autorig", () => {
     (globalThis as any).self = globalThis;
     (globalThis as any).createImageBitmap = async () => ({ width: 1, height: 1, close() {} });
     const fs = await import("fs");
+    const os = await import("os");
+    const path = await import("path");
     const { GLTFLoader } = await import("three/examples/jsm/loaders/GLTFLoader.js");
     const { buildRig, retargetClip } = await import("./retarget");
 
-    const spartanPath = "c:/Users/Occor/Downloads/spartan_armour_mkv_-_halo_reach-ground-removed.glb";
+    // Local-only fixture (not in the repo): set ROBO_SPARTAN_GLB, or drop it in ~/Downloads.
+    const spartanPath =
+      process.env.ROBO_SPARTAN_GLB ??
+      path.join(os.homedir(), "Downloads", "spartan_armour_mkv_-_halo_reach-ground-removed.glb");
     if (!fs.existsSync(spartanPath)) return;
 
     const loader = new GLTFLoader();
